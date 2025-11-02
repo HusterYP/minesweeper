@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>扫雷游戏</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>扫雷游戏</h1>
+
+        <div class="controls">
+            <div class="settings">
+                <label>
+                    行数: <input type="number" id="rows" value="10" min="5" max="20">
+                </label>
+                <label>
+                    列数: <input type="number" id="cols" value="10" min="5" max="20">
+                </label>
+                <label>
+                    地雷数: <input type="number" id="mines" value="10" min="1" max="50">
+                </label>
+                <button id="new-game" class="btn btn-primary">新游戏</button>
+            </div>
+
+            <div class="game-info">
+                <div class="info-item">
+                    <span class="label">剩余地雷:</span>
+                    <span id="mines-count" class="value">10</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">状态:</span>
+                    <span id="game-status" class="value">进行中</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-board"></div>
+
+        <div class="instructions">
+            <h3>游戏说明:</h3>
+            <ul>
+                <li>左键点击揭示格子</li>
+                <li>右键点击标记/取消标记地雷</li>
+                <li>数字表示周围8个格子中的地雷数量</li>
+                <li>揭示所有非地雷格子即可获胜</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>
